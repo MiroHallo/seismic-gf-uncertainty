@@ -1,4 +1,4 @@
-# Uncertainty quantification in Bayesian earthquake source inversions (HPC ready)
+# Uncertainty quantification in Bayesian earthquake source inversions, HPC ready routines
 
 Routines for evaluating approximate covariance matrices of Green's functions, designed for uncertainty quantification in Bayesian inversions of earthquake sources (ready for high-performance computing).
 
