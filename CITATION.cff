@@ -10,9 +10,9 @@ authors:
     orcid: "https://orcid.org/0000-0002-9268-3923"
 title: "Uncertainty quantification in Bayesian earthquake source inversions, HPC ready routines"
 abstract: "Fortran90 and MATLAB toolset for evaluation of the covariance (and cross-covariance) matrices of Green's functions. It is specifically designed as a high-performance toolset to efficiently handle model uncertainties in Bayesian waveform-based earthquake source inversions. It features a dual-language implementation to balance computational power (Fortran90) with ease of testing and visualization (MATLAB)."
-version: "1.3.3"
+version: "1.3.4"
 doi: "10.5281/zenodo.19343279"
-date-released: "2026-04-20"
+date-released: "2026-12-04"
 license: GPL-3.0-or-later
 repository-code: "https://github.com/MiroHallo/seismic-gf-uncertainty"
 keywords:
