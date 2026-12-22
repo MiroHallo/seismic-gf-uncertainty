@@ -3,13 +3,12 @@
 ! covariance matrices by ACF, AXCF, SACF, SAXCF
 !---------------------------------------------------------------------
 !
-! Author: Miroslav HALLO
-! Charles University in Prague, Faculty of Mathematics and Physics
-! E-mail: hallo@karel.troja.mff.cuni.cz
+! Author: Miroslav HALLO, Kyoto University
+! E-mail: hallo.miroslav.2a@kyoto-u.ac.jp
 ! Revision 2026/04: Initial version
 ! Method:
 ! Hallo, M., Gallovic, F. (2016): Fast and cheap approximation of Green
-!         functions uncertainty for waveform-based earthquake source 
+!         functions uncertainty for waveform-based earthquake source
 !         inversions, Geophys. J. Int., 207 1012-1029.
 !         https://doi.org/10.1093/gji/ggw320
 !
