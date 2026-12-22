@@ -8,19 +8,19 @@
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-% Author: Miroslav HALLO, František GALLOVIC
+% Author: Miroslav HALLO, Frantisek GALLOVIC
 % Charles University in Prague, Faculty of Mathematics and Physics
 % E-mail: hallo@karel.troja.mff.cuni.cz
 % Revision 2016/01: First version
 % Revision 2018/01: Corrected for real signals
 % Revision 2026/04: Updated for new Matlab version
-% Tested in Matlab R2025b
+% Tested with Matlab R2023b, R2025b (targeted on R2020b+)
 % Method:
-% Hallo, M., Gallovic, F. (2016): Fast and cheap approximation of Green 
+% Hallo, M., Gallovic, F. (2016): Fast and cheap approximation of Green
 %      functions uncertainty for waveform-based earthquake source inversions,
 %      Geophys. J. Int., 207 1012-1029. https://doi.org/10.1093/gji/ggw320
 %
-% Copyright (C) 2016-2018 Miroslav Hallo and František Gallovič
+% Copyright (C) 2016-2018 Miroslav Hallo and Frantisek Gallovic
 %
 % This program is published under the GNU General Public License (GNU GPL).
 %
@@ -33,9 +33,9 @@
 % ANY WARRANTY. We would like to kindly ask you to acknowledge the authors
 % and don't remove their names from the code.
 %
-% You should have received copy of the GNU General Public License along
+% You should have received a copy of the GNU General Public License along
 % with this program. If not, see <http://www.gnu.org/licenses/>.
-% 
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % REQUIREMENTS:
 %
@@ -60,6 +60,7 @@ T = 10;       % Duration of the synthetic signal [s]
 gShift = 2.0; % Time shift of the generated signal g relatively to f [s]
 L1 = 2.0;     % Width of joint (f and g) uniform distribution of time-shifts [s]
 L12 = 1.0;    % Width of relative (f vs g) uniform distribution of time-shifts [s]
+DPI = 300;    % Dots per inch for output figure
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -81,8 +82,12 @@ Cas = saxcf(f,L1,dt,T);
 % Cross-covariance matrix by SAXCF
 Cxs = saxcf(f,g,L1,L12,dt,T);
 
+% Figure
+width_cm = 16;
+height_cm = 20;
+fig = figure('Units', 'centimeters', 'Position', [2, 2, width_cm, height_cm], 'Color', [1 1 1]);
+
 % Plot f signal
-fig = figure('Color','white','Units','normalized','Position',[0.3 0.1 0.4 0.8]);
 subplot(3,2,1)
 plot(t,f,'LineWidth',1.2)
 xlabel('Time (s)')
@@ -130,5 +135,4 @@ xlabel('Time (s)'); ylabel('Time (s)')
 title('Cross-cov. matrix by SAXCF', 'FontWeight', 'normal')
 
 % Save figure
-exportgraphics(gcf, 'example.png', 'Resolution', 300)
-
+exportgraphics(fig, 'example.png', 'Resolution', DPI, 'BackgroundColor', 'white')

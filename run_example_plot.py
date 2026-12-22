@@ -5,7 +5,7 @@
 # Author: Miroslav HALLO, Kyoto University
 # E-mail: hallo.miroslav.2a@kyoto-u.ac.jp
 # Revision 2026/04: First version
-# Tested with: Python 3.12.3, Matplotlib 3.10.8, NumPy 2.4.4
+# Tested with: Python 3.14.4 (targeted on 3.8+), Matplotlib 3.11.2, NumPy 2.5.5
 # Method:
 # Hallo, M., Gallovic, F. (2016): Fast and cheap approximation of Green
 #      functions uncertainty for waveform-based earthquake source inversions,
@@ -24,7 +24,7 @@
 # ANY WARRANTY. We would like to kindly ask you to acknowledge the authors
 # and don't remove their names from the code.
 #
-# You should have received copy of the GNU General Public License along
+# You should have received a copy of the GNU General Public License along
 # with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 # =============================================================================
@@ -54,13 +54,17 @@ TITLES = ['Cov. matrix by ACF', 'Cross-cov. matrix by AXCF',
 # Output filename
 OUTPUT = 'example_Fortran.png'
 
+# Dots per inch for output figures
+DPI = 300
+
 
 # =============================================================================
 # FUNCTIONS
 # =============================================================================
 
 # Plot covariance matrices
-def plot_covariance_matrices(n, dt, files, titles, output='output.png'):
+def plot_covariance_matrices(n, dt, files, titles, output='output.png',
+                             dpi: int = 300):
     """
     Plot covariance matrices.
 
@@ -70,6 +74,7 @@ def plot_covariance_matrices(n, dt, files, titles, output='output.png'):
         files (list): List of input files with covariance matrices.
         titles (list): List of titles for covariance matrices.
         output (str): Output filename.
+        dpi (int): Dots per inch for output figures.
     Returns:
         None
     """
@@ -102,7 +107,7 @@ def plot_covariance_matrices(n, dt, files, titles, output='output.png'):
     plt.tight_layout()
 
     # Save figure
-    plt.savefig(output, dpi=300)
+    plt.savefig(output, dpi=dpi)
     plt.close()
     print(f"[+] SUCCESS: Saved to '{OUTPUT}'")
 
@@ -120,7 +125,7 @@ def main():
     print("-" * 50)
 
     print("[*] Plot covariance matrices")
-    plot_covariance_matrices(N, DT, INPUTS, TITLES, OUTPUT)
+    plot_covariance_matrices(N, DT, INPUTS, TITLES, OUTPUT, DPI)
 
 
 # -----------------------------------------------------------------------------

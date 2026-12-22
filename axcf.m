@@ -3,24 +3,24 @@ function C = axcf(varargin)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % 
-% Returns Auto-Covariance matrix by Approximate Covariance Function (ACF) or  
+% Returns Auto-Covariance matrix by Approximate Covariance Function (ACF) or
 % Cross-covariance matrix by Approximate Cross-covariance Function (AXCF)
 %
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %
-% Author: Miroslav HALLO, František GALLOVIC
+% Author: Miroslav HALLO, Frantisek GALLOVIC
 % Charles University in Prague, Faculty of Mathematics and Physics
 % E-mail: hallo@karel.troja.mff.cuni.cz
 % Revision 2016/01: First version
 % Revision 2018/01: Corrected by inserting zeros before and after the signal
 % Revision 2026/04: Updated for new Matlab version
-% Tested in Matlab R2025b
+% Tested with Matlab R2023b, R2025b
 % Method:
 % Hallo, M., Gallovic, F. (2016): Fast and cheap approximation of Green 
 %      functions uncertainty for waveform-based earthquake source inversions,
 %      Geophys. J. Int., 207 1012-1029. https://doi.org/10.1093/gji/ggw320
 %
-% Copyright (C) 2016-2018 Miroslav Hallo and František Gallovič
+% Copyright (C) 2016-2018 Miroslav Hallo and Frantisek Gallovic
 %
 % This program is published under the GNU General Public License (GNU GPL).
 %
@@ -33,9 +33,9 @@ function C = axcf(varargin)
 % ANY WARRANTY. We would like to kindly ask you to acknowledge the authors
 % and don't remove their names from the code.
 %
-% You should have received copy of the GNU General Public License along
+% You should have received a copy of the GNU General Public License along
 % with this program. If not, see <http://www.gnu.org/licenses/>.
-% 
+%
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % REQUIREMENTS:
 %
@@ -60,14 +60,14 @@ function C = axcf(varargin)
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 % Manage input arguments
-if nargin == 5   % cross-covariance
+if nargin == 5 % cross-covariance
     f = varargin{1};
     g = varargin{2};
     L1 = varargin{3};
     L12 = varargin{4};
     dt = varargin{5};
 else  
-    if nargin == 3   % auto-covariance
+    if nargin == 3 % auto-covariance
         f = varargin{1};
         g = f;
         L1 = varargin{2};
@@ -83,11 +83,11 @@ nsampl = length(f);
 
 % Check the size of the final covariance matrix
 if nsampl > 22360
-    disp('axcf: Covariance matrix require more than 4GB of memory');
+    disp('axcf: Covariance matrix require more than 4GB memory');
 elseif nsampl > 11180
-    disp('axcf: Covariance matrix require more than 1GB of memory');
+    disp('axcf: Covariance matrix require more than 1GB memory');
 elseif nsampl > 5590
-    disp('axcf: Covariance matrix require more than 250MB of memory');
+    disp('axcf: Covariance matrix require more than 250MB memory');
 end
 
 % Check the length and preallocate output C matrix
@@ -132,7 +132,7 @@ for i=1:nsampl % loop for rows
     end
 end
 
-% Check if covariance matrix is symmetric (in case any numerical issues)
+% Check if covariance matrix is symmetric (numerical issues)
 if isequal(f,g) % only auto-covariance
     issym = @(x) all(all(x==x.'));
     if ~issym(C)
@@ -140,7 +140,6 @@ if isequal(f,g) % only auto-covariance
         Cm = triu(ones(nsampl));
         C = C.*Cm;
         C = C + tril(C.',-1);
-        % disp('axcf: The covariance matrix was symmetrized')
     end
 end
 
